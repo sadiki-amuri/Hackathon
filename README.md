@@ -67,8 +67,8 @@ To run a local copy of this project on your machine:
 ---
 
 ## 🌐 Live Demo & Presentation
-* **Live Website:** `[Insert your Netlify/Live URL here]`
-* **Pitch Deck:** `[Insert your Canva/Google Slides link here]`
+* **Live Website:** `https://effortless-jalebi-04dc32.netlify.app/`
+* **Pitch Deck:** `https://canva.link/82363799twymlm7`
 * **Demo Video:** `[Insert your Demo Video link here, if applicable]`
 
 ---
