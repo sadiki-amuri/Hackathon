@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KaziCLEAR | Legal & Financial Readiness</title>
+  <!-- Font Awesome for icons (optional but nice) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  
+  <header class="navbar">
+    <div class="brand">
+      <i class="fas fa-briefcase"></i> KaziCLEAR
+    </div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Eligibility Checker</a>
+      <a href="#">Contract & Invoice Builder</a>
+      <a href="#">Employer Verify</a>
+    </div>
+    <button class="demo-toggle" id="loadDemoBtn"><i class="fas fa-magic"></i> Load Demo Profile (Refugee / Employer)</button>
+  </header>
+
+  <section class="hero">
+    <h1>Legal & Financial Readiness for Skilled Displaced Talent</h1>
+    <p>Verify work authorization, generate compliant contracts, and streamline cross-border payments in minutes.</p>
+    <div class="hero-buttons">
+      <button class="btn-primary" id="heroEligibilityBtn"><i class="fas fa-check-circle"></i> Check Work Eligibility</button>
+      <button class="btn-secondary" id="heroContractBtn"><i class="fas fa-file-signature"></i> Generate Compliant Contract</button>
+    </div>
+  </section>
+
+  
+  <div class="modules">
+    
+    
+    <div class="card" id="eligibilityCard">
+      <h2><i class="fas fa-id-card"></i> Work Authorization & Compliance</h2>
+      
+      <label for="hostCountry">Host Country</label>
+      <select id="hostCountry">
+        <option value="kenya">Kenya</option>
+        <option value="uganda">Uganda</option>
+      </select>
+
+      <label for="docType">Document Type</label>
+      <select id="docType">
+        <option value="refugee">Refugee ID</option>
+        <option value="alien">Alien Card</option>
+        <option value="unhcr">UNHCR Mandate</option>
+        <option value="ctd">CTD</option>
+      </select>
+
+      <label for="workArrangement">Work Arrangement</label>
+      <select id="workArrangement">
+        <option value="local">Local Employment</option>
+        <option value="remote">Remote Freelance</option>
+        <option value="eor">EOR</option>
+      </select>
+
+      
+      <div class="badge-output" id="eligibilityOutput">
+        <div class="badge-status" id="statusBadge"><i class="fas fa-check-circle"></i> Eligible for Remote Contracting</div>
+        <div><strong>Compliance risk:</strong> Low</div>
+        <div class="badge-detail" id="taxNotes">KRA PIN required · No work permit needed for remote contracting</div>
+        <div style="font-size:0.85rem; margin-top:8px;"><strong>Next steps:</strong> Register for KRA PIN, sign digital contract.</div>
+      </div>
+      <div class="demo-highlight">
+        <i class="fas fa-lightbulb"></i> Try changing options – results update instantly.
+      </div>
+    </div>
+
+    
+    <div class="card">
+      <h2><i class="fas fa-file-contract"></i> Contract & Invoice Generator</h2>
+      
+      <label for="candidateName">Candidate Name</label>
+      <input type="text" id="candidateName" value="sadiki amuri" placeholder="Full name">
+
+      <label for="clientName">Client / Employer</label>
+      <input type="text" id="clientName" value="TechBridge Kenya" placeholder="Client name">
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem;">
+        <div>
+          <label for="role">Role</label>
+          <input type="text" id="role" value="Full-Stack Developer">
+        </div>
+        <div>
+          <label for="currency">Currency</label>
+          <select id="currency">
+            <option value="KES">KES</option>
+            <option value="USD">USD</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="paymentMethod">Payment Method</label>
+      <select id="paymentMethod">
+        <option value="mpesa">M-Pesa</option>
+        <option value="airtel">Airtel Money</option>
+        <option value="wise">Wise</option>
+        <option value="bank">Bank Transfer</option>
+      </select>
+
+    
+      <div class="preview-box" id="contractPreview">
+        
+      </div>
+      <div class="flex-row">
+        <button class="btn-small" id="downloadPdfBtn"><i class="fas fa-download"></i> Download PDF</button>
+        <button class="btn-small btn-outline-small" id="copyClauseBtn"><i class="fas fa-copy"></i> Copy Clause</button>
+      </div>
+    </div>
+
+    
+    <div class="card">
+      <h2><i class="fas fa-shield-alt"></i> Readiness Verification</h2>
+      <div class="verify-profile">
+        <div class="avatar-icon"><i class="fas fa-user-circle"></i></div>
+        <div>
+          <div class="verify-name">sadiki amuri</div>
+          <div class="verify-role">Full-Stack Developer · Verified Profile"></div>
+        </div>
+      </div>
+      <ul class="checklist">
+        <li><i class="fas fa-check-circle"></i> Identity & Permit Verified</li>
+        <li><i class="fas fa-check-circle"></i> Tax & Contracting Ready</li>
+        <li><i class="fas fa-check-circle"></i> Payment Channel Active</li>
+      </ul>
+      <div style="margin-top:0.8rem; font-size:0.85rem; background:#eef7f1; padding:0.7rem; border-radius:12px; color:#0e6246;">
+        <i class="fas fa-badge-check"></i> Trust badge: <strong>KaziCLEAR Verified</strong> — all checks passed.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const hostCountry = document.getElementById('hostCountry');
+      const docType = document.getElementById('docType');
+      const workArrangement = document.getElementById('workArrangement');
+      const statusBadge = document.getElementById('statusBadge');
+      const taxNotes = document.getElementById('taxNotes');
+      const eligibilityOutput = document.getElementById('eligibilityOutput');
+
+      
+      const candidateName = document.getElementById('candidateName');
+      const clientName = document.getElementById('clientName');
+      const role = document.getElementById('role');
+      const currency = document.getElementById('currency');
+      const paymentMethod = document.getElementById('paymentMethod');
+      const contractPreview = document.getElementById('contractPreview');
+
+      const loadDemoBtn = document.getElementById('loadDemoBtn');
+      const heroEligibilityBtn = document.getElementById('heroEligibilityBtn');
+      const heroContractBtn = document.getElementById('heroContractBtn');
+      const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+      const copyClauseBtn = document.getElementById('copyClauseBtn');
+
+      
+      function updateEligibility() {
+        const country = hostCountry.value; 
+        const doc = docType.value;        
+        const arrangement = workArrangement.value; 
+
+        
+        let statusText = 'Eligible for Remote Contracting';
+        let risk = 'Low';
+        let notes = 'KRA PIN required · No work permit needed for remote contracting';
+        let color = '#0f9d58'; // green
+        let iconClass = 'fas fa-check-circle';
+        let bgColor = '#f0fdf4';
+
+        
+        if (country === 'kenya') {
+          if (doc === 'refugee' || doc === 'unhcr' || doc === 'ctd') {
+            if (arrangement === 'remote') {
+              statusText = 'Eligible for Remote Contracting';
+              risk = 'Low';
+              notes = 'KRA PIN required · No work permit needed for remote contracting';
+            } else if (arrangement === 'local') {
+              statusText = 'Eligible with Permit – Local Employment';
+              risk = 'Medium';
+              notes = 'Work permit required (Class D) · KRA PIN · Register with eCitizen';
+              color = '#e6a020';
+              iconClass = 'fas fa-exclamation-triangle';
+              bgColor = '#fff6e0';
+            } else if (arrangement === 'eor') {
+              statusText = 'Eligible via EOR – Medium Compliance';
+              risk = 'Medium';
+              notes = 'EOR partner must hold valid permit · KRA PIN for candidate';
+              color = '#e6a020';
+              iconClass = 'fas fa-exclamation-triangle';
+              bgColor = '#fff6e0';
+            }
+          } else if (doc === 'alien') {
+            statusText = 'Alien Card – Additional verification needed';
+            risk = 'Medium';
+            notes = 'Alien card + work permit required · KRA PIN mandatory';
+            color = '#e6a020';
+            iconClass = 'fas fa-exclamation-triangle';
+            bgColor = '#fff6e0';
+          }
+        } else if (country === 'uganda') {
+          if (doc === 'refugee' || doc === 'unhcr' || doc === 'ctd') {
+            if (arrangement === 'remote') {
+              statusText = 'Eligible for Remote Contracting';
+              risk = 'Low';
+              notes = 'TIN required · No work permit for remote · UNHCR attestation helpful';
+            } else if (arrangement === 'local') {
+              statusText = 'Eligible with Work Permit';
+              risk = 'Medium';
+              notes = 'Work permit (Class G) · TIN · Register with Ministry of Labour';
+              color = '#e6a020';
+              iconClass = 'fas fa-exclamation-triangle';
+              bgColor = '#fff6e0';
+            } else if (arrangement === 'eor') {
+              statusText = 'Eligible via EOR – Medium Compliance';
+              risk = 'Medium';
+              notes = 'EOR must be registered · TIN for candidate';
+              color = '#e6a020';
+              iconClass = 'fas fa-exclamation-triangle';
+              bgColor = '#fff6e0';
+            }
+          } else if (doc === 'alien') {
+            statusText = 'Alien Card – Permit needed';
+            risk = 'Medium';
+            notes = 'Alien card + work permit · TIN registration';
+            color = '#e6a020';
+            iconClass = 'fas fa-exclamation-triangle';
+            bgColor = '#fff6e0';
+          }
+        }
+
+    
+        if ((doc === 'refugee' || doc === 'unhcr' || doc === 'ctd') && arrangement === 'remote') {
+          statusText = 'Eligible for Remote Contracting';
+          risk = 'Low';
+          notes = country === 'kenya' 
+            ? 'KRA PIN required · No work permit needed for remote contracting'
+            : 'TIN required · No work permit for remote · UNHCR attestation helpful';
+          color = '#0f9d58';
+          iconClass = 'fas fa-check-circle';
+          bgColor = '#f0fdf4';
+        }
+
+        
+        statusBadge.innerHTML = `<i class="${iconClass}" style="color:${color};"></i> ${statusText}`;
+        statusBadge.style.color = color;
+        eligibilityOutput.style.borderLeftColor = color;
+        eligibilityOutput.style.backgroundColor = bgColor;
+        taxNotes.textContent = notes;
+        
+        const riskLine = document.querySelector('#eligibilityOutput > div:nth-child(2)');
+        if (riskLine) riskLine.innerHTML = `<strong>Compliance risk:</strong> ${risk}`;
+        // Next steps adapt
+        const nextStepsDiv = document.querySelector('#eligibilityOutput > div:last-child');
+        if (nextStepsDiv) {
+          if (risk === 'Low') nextStepsDiv.innerHTML = '<strong>Next steps:</strong> Register for tax ID, sign digital contract.';
+          else nextStepsDiv.innerHTML = '<strong>Next steps:</strong> Apply for work permit, consult legal advisor.';
+        }
+      }
+
+      
+      function updateContractPreview() {
+        const cand = candidateName.value.trim() || 'Amina Hassan';
+        const client = clientName.value.trim() || 'TechBridge Kenya';
+        const roleVal = role.value.trim() || 'Full-Stack Developer';
+        const curr = currency.value;
+        const payMethod = paymentMethod.value;
+        
+        let payMethodDisplay = '';
+        if (payMethod === 'mpesa') payMethodDisplay = 'M-Pesa (mobile money)';
+        else if (payMethod === 'airtel') payMethodDisplay = 'Airtel Money';
+        else if (payMethod === 'wise') payMethodDisplay = 'Wise (international transfer)';
+        else payMethodDisplay = 'Bank Transfer';
+
+        const previewText = 
+`SERVICE AGREEMENT (SAMPLE)
+
+This agreement is between ${client} ("Client") and ${cand} ("Contractor").
+
+Role: ${roleVal}
+Compensation: ${curr} 2,500 / month (sample)
+Payment method: ${payMethodDisplay}
+Governing law: ${hostCountry.value === 'kenya' ? 'Kenya' : 'Uganda'}
+
+1. Scope of work: Provide software development services.
+2. Payment terms: Net 15.
+3. Compliance: Contractor responsible for tax registration.
+
+[KaziCLEAR demo – not legally binding]`;
+
+        contractPreview.textContent = previewText;
+      }
+
+    
+      hostCountry.addEventListener('change', updateEligibility);
+      docType.addEventListener('change', updateEligibility);
+      workArrangement.addEventListener('change', updateEligibility);
+
+      candidateName.addEventListener('input', updateContractPreview);
+      clientName.addEventListener('input', updateContractPreview);
+      role.addEventListener('input', updateContractPreview);
+      currency.addEventListener('change', updateContractPreview);
+      paymentMethod.addEventListener('change', updateContractPreview);
+
+      
+      loadDemoBtn.addEventListener('click', function() {
+        // Set eligibility to a good scenario
+        hostCountry.value = 'kenya';
+        docType.value = 'refugee';
+        workArrangement.value = 'remote';
+        updateEligibility();
+
+        
+        candidateName.value = 'Amina Hassan';
+        clientName.value = 'TechBridge Kenya';
+        role.value = 'Full-Stack Developer';
+        currency.value = 'KES';
+        paymentMethod.value = 'mpesa';
+        updateContractPreview();
+
+        
+        document.getElementById('eligibilityCard').style.transition = '0.3s';
+        document.getElementById('eligibilityCard').style.boxShadow = '0 0 0 4px #0e7b5e';
+        setTimeout(() => {
+          document.getElementById('eligibilityCard').style.boxShadow = '0 12px 30px rgba(0, 0, 0, 0.05)';
+        }, 600);
+      });
+
+      
+      heroEligibilityBtn.addEventListener('click', function() {
+        document.getElementById('eligibilityCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        
+        document.getElementById('eligibilityCard').style.boxShadow = '0 0 0 4px #0e7b5e';
+        setTimeout(() => {
+          document.getElementById('eligibilityCard').style.boxShadow = '0 12px 30px rgba(0, 0, 0, 0.05)';
+        }, 600);
+      });
+
+      heroContractBtn.addEventListener('click', function() {
+        const contractCard = document.querySelectorAll('.card')[1]; // second card
+        contractCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        contractCard.style.boxShadow = '0 0 0 4px #0e7b5e';
+        setTimeout(() => {
+          contractCard.style.boxShadow = '0 12px 30px rgba(0, 0, 0, 0.05)';
+        }, 600);
+      });
+
+      // Download PDF (simulate)
+      downloadPdfBtn.addEventListener('click', function() {
+        alert('📄 PDF generated (demo). In production this would download the contract.');
+      });
+
+      // Copy Clause
+      copyClauseBtn.addEventListener('click', function() {
+        const textToCopy = contractPreview.textContent;
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          alert('📋 Clause copied to clipboard (demo).');
+        }).catch(() => {
+          alert('Press Ctrl+C to copy the preview manually.');
+        });
+      });
+
+    
+      updateEligibility();
+      updateContractPreview();
+    })();
+  </script>
+
+  <footer class="footer">
+    <p><i class="fas fa-trophy"></i> Built for the ILO Mini-Hackathon (Track 2: Legal, Regulatory & Financial Access) • Advancing UN SDGs 8, 10 & 16.</p>
+    <p class="disclaimer">Provides informational compliance guidance, not formal legal counsel.</p>
+  </footer>
+
+  </body>
+  </html>
